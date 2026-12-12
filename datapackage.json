@@ -277,9 +277,10 @@
                 "scale": {
                   "type": "log",
                   "domain": [
-                    0.07,
+                    0.08,
                     4
-                  ]
+                  ],
+                  "nice": false
                 },
                 "title": "Real price, multiple of the 1900–1904 level (ratio scale)",
                 "axis": {
@@ -291,7 +292,8 @@
                     2,
                     3
                   ],
-                  "labelExpr": "datum.value==1 ? '1900–04' : datum.value<1 ? '÷'+format(1/datum.value,'d') : format(datum.value,'d')+'×'"
+                  "labelExpr": "datum.value==1 ? '1900–04' : datum.value<1 ? '÷'+format(1/datum.value,'d') : format(datum.value,'d')+'×'",
+                  "grid": true
                 }
               },
               "color": {
