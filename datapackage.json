@@ -1,0 +1,288 @@
+{
+  "name": "us-mineral-statistics",
+  "title": "US Mineral Commodity Statistics since 1900 (USGS)",
+  "description": "How much of each mineral the United States produced, imported, exported and used every year since 1900, and what it cost, for 84 commodities from aluminum to zinc. In real terms aluminum is about 90% cheaper than in the early 1900s and copper a third cheaper, while gold and platinum-group metals cost nearly three times as much. From the US Geological Survey's Historical Statistics for Mineral and Material Commodities (Data Series 140), public domain.",
+  "status": "enriched",
+  "version": "2026.12.0",
+  "keywords": [
+    "USGS Data Series 140",
+    "mineral commodity prices history",
+    "historical metal prices 1900",
+    "US mineral production",
+    "aluminum price history",
+    "copper price history",
+    "platinum price history",
+    "real commodity prices",
+    "apparent consumption minerals",
+    "mineral imports exports United States"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: USGS information is a work of the US federal government and is not subject to copyright in the United States. Credit: U.S. Geological Survey.",
+      "path": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. Geological Survey, Historical Statistics for Mineral and Material Commodities in the United States (Data Series 140), supply-demand statistics workbooks",
+      "path": "https://www.usgs.gov/centers/national-minerals-information-center/historical-statistics-mineral-and-material-commodities"
+    },
+    {
+      "title": "Kelly, T.D., and Matos, G.R., comps., Historical statistics for mineral and material commodities in the United States: U.S. Geological Survey Data Series 140",
+      "path": "https://doi.org/10.3133/ds140"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "path": "data/mineral-prices.csv",
+      "name": "mineral-prices",
+      "title": "Unit value (price) per metric ton, by commodity and year, in current and 1998 dollars",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "commodity",
+            "type": "string",
+            "description": "Commodity, as USGS lists it."
+          },
+          {
+            "name": "series",
+            "type": "string",
+            "description": "The product within the commodity where USGS gives several (e.g. Bauxite and Alumina, Steel and Pig Iron); otherwise the commodity again."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "price_usd_per_t",
+            "type": "number",
+            "description": "Unit value in US dollars of the day per metric ton: USGS's measure of the average price of the commodity in the US market."
+          },
+          {
+            "name": "price_1998_usd_per_t",
+            "type": "number",
+            "description": "The same unit value in constant 1998 US dollars per metric ton (USGS deflated it with the US Consumer Price Index)."
+          }
+        ],
+        "primaryKey": [
+          "series",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/mineral-statistics.csv",
+      "name": "mineral-statistics",
+      "title": "All supply and demand statistics, long format: production, trade, stocks, consumption, unit values",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "commodity",
+            "type": "string",
+            "description": "Commodity, as USGS lists it."
+          },
+          {
+            "name": "series",
+            "type": "string",
+            "description": "The product within the commodity where USGS gives several; otherwise the commodity again."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "description": "What is measured, as in the USGS column heading (whitespace and footnote marks cleaned): e.g. Production, Imports, Exports, Apparent consumption, World production, Unit value ($/t)."
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "description": "The value; empty where the source gives only a flag."
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Unit of the value: the quantity unit USGS states for the sheet (e.g. metric tons (t) copper content), or US dollars per metric ton for unit values."
+          },
+          {
+            "name": "flag",
+            "type": "string",
+            "description": "USGS code where there is no number: W withheld to avoid disclosing company proprietary data, E estimated, or the source text as given."
+          }
+        ],
+        "primaryKey": [
+          "series",
+          "year",
+          "measure"
+        ]
+      }
+    },
+    {
+      "path": "data/series.csv",
+      "name": "series",
+      "title": "The commodities and series, with years covered, units and source file",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "commodity",
+            "type": "string",
+            "description": "Commodity."
+          },
+          {
+            "name": "series",
+            "type": "string",
+            "description": "Series within the commodity."
+          },
+          {
+            "name": "first_year",
+            "type": "year",
+            "description": "First year with data."
+          },
+          {
+            "name": "last_year",
+            "type": "year",
+            "description": "Last year with data."
+          },
+          {
+            "name": "quantity_unit",
+            "type": "string",
+            "description": "Unit of the quantities (not unit values), as USGS states it."
+          },
+          {
+            "name": "last_modified",
+            "type": "string",
+            "description": "Date USGS last modified the workbook, as given in it."
+          },
+          {
+            "name": "source_file",
+            "type": "string",
+            "description": "URL of the USGS workbook."
+          }
+        ],
+        "primaryKey": [
+          "series"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "real-prices",
+      "title": "Since 1900 aluminum has got 90% cheaper in real terms; gold and platinum nearly three times dearer",
+      "description": "US unit value per metric ton in constant 1998 dollars, log scale, USGS. Each step on the scale is ten times the one below.",
+      "resourceName": "mineral-prices",
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "filter": {
+              "field": "series",
+              "oneOf": [
+                "Aluminum",
+                "Copper",
+                "Gold",
+                "Platinum-group metals"
+              ]
+            }
+          },
+          {
+            "calculate": "toNumber(datum.price_1998_usd_per_t)",
+            "as": "price"
+          },
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.price > 0"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.8
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d"
+            },
+            "scale": {
+              "domain": [
+                1900,
+                2022
+              ]
+            }
+          },
+          "y": {
+            "field": "price",
+            "type": "quantitative",
+            "scale": {
+              "type": "log"
+            },
+            "title": "Price per metric ton, 1998 dollars (log scale)",
+            "axis": {
+              "format": "$,.0s"
+            }
+          },
+          "color": {
+            "field": "series",
+            "type": "nominal",
+            "title": null,
+            "legend": {
+              "orient": "top"
+            },
+            "scale": {
+              "domain": [
+                "Platinum-group metals",
+                "Gold",
+                "Aluminum",
+                "Copper"
+              ],
+              "range": [
+                "#7c3aed",
+                "#b45309",
+                "#1f4e79",
+                "#c2410c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "series",
+              "title": "Commodity"
+            },
+            {
+              "field": "yr",
+              "title": "Year"
+            },
+            {
+              "field": "price",
+              "title": "1998 $ per ton",
+              "format": ",.0f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
