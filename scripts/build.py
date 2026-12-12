@@ -30,6 +30,9 @@ def measure_name(h):
 
 
 def unit_for(measure, base):
+    paren = re.search(r"\((gross weight|[a-z ]*content|[a-z ]*equivalent)\)", measure)
+    if paren:
+        return "metric tons (t) " + paren.group(1)
     if "98$/t" in measure:
         return "1998 US dollars per metric ton"
     if "$/t" in measure:
@@ -87,21 +90,35 @@ for path in sorted((root / "archive/xlsx").glob("*.xlsx")):
         series = clean(ws.title) if multi else commodity
         if commodity == "Nickel" and series == "Nickel":
             series = "Nickel (summary)"
-        headers = [measure_name(c) if c is not None else None for c in top[hi]]
-        years = []
+        head = list(top[hi])
+        sub = top[hi + 1] if len(top) > hi + 1 else ()
+        if sub and sub[0] is None and any(isinstance(c, str) for c in sub):
+            # Two-row header (titanium minerals): group heading above, part below.
+            group = None
+            for j, c in enumerate(head):
+                group = c if c is not None else group
+                s = sub[j] if j < len(sub) else None
+                if s is not None and j > 0:
+                    head[j] = f"{clean(group)} - {clean(s)}"
+        headers = [measure_name(c) if c is not None else None for c in head]
+        data, counts = [], {}
         for r in ws.iter_rows(min_row=hi + 2, values_only=True):
             y = r[0]
             if isinstance(y, float) and y == int(y):
                 y = int(y)
-            if y is None and not years:
-                continue  # blank rows between header and data
+            if y is None and not data:
+                continue  # sub-header or blank rows between header and data
             if not isinstance(y, int):
                 if isinstance(y, str) and re.fullmatch(r"\d{4}", y.strip()):
                     y = int(y)
                 else:
                     break  # footnotes start
-            if y in years:
-                print("repeated year, kept the first row:", series, y)
+            data.append((y, r))
+            counts[y] = counts.get(y, 0) + 1
+        years = []
+        for y, r in data:
+            if counts[y] > 1:
+                print("year repeated with different values, left out:", series, y)
                 continue
             years.append(y)
             for h, v in zip(headers[1:], r[1:]):

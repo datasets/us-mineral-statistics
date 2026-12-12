@@ -1,7 +1,7 @@
 {
   "name": "us-mineral-statistics",
   "title": "US Mineral Commodity Statistics since 1900 (USGS)",
-  "description": "How much of each mineral the United States produced, imported, exported and used every year since 1900, and what it cost, for 84 commodities from aluminum to zinc. In real terms aluminum is about 90% cheaper than in the early 1900s and copper a third cheaper, while gold and platinum-group metals cost nearly three times as much. From the US Geological Survey's Historical Statistics for Mineral and Material Commodities (Data Series 140), public domain.",
+  "description": "How much of each mineral the United States produced, imported, exported and used each year, and what it cost, for 84 commodities from aluminum to zinc, most from 1900. In real terms aluminum is about 90% cheaper than in the early 1900s and copper a third cheaper, while gold and platinum-group metals cost nearly three times as much. From the US Geological Survey's Historical Statistics for Mineral and Material Commodities (Data Series 140), public domain.",
   "status": "enriched",
   "version": "2026.12.0",
   "keywords": [
@@ -19,7 +19,7 @@
   "licenses": [
     {
       "name": "US-PD",
-      "title": "Public domain: USGS information is a work of the US federal government and is not subject to copyright in the United States. Credit: U.S. Geological Survey.",
+      "title": "Public domain: USGS-authored or produced data and information are in the US public domain. Credit: U.S. Geological Survey.",
       "path": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
     }
   ],
@@ -104,7 +104,7 @@
           {
             "name": "measure",
             "type": "string",
-            "description": "What is measured, as in the USGS column heading (whitespace and footnote marks cleaned): e.g. Production, Imports, Exports, Apparent consumption, World production, Unit value ($/t)."
+            "description": "What is measured, as in the USGS column heading (whitespace and footnote marks cleaned); for two-row headings, group and part joined, e.g. Imports - Ilmenite."
           },
           {
             "name": "value",
@@ -119,7 +119,7 @@
           {
             "name": "flag",
             "type": "string",
-            "description": "USGS code where there is no number: W withheld to avoid disclosing company proprietary data, E estimated, or the source text as given."
+            "description": "USGS code where there is no number: W withheld to avoid disclosing company proprietary data; E exporter (aluminum net import reliance); otherwise the source text as given."
           }
         ],
         "primaryKey": [
@@ -182,8 +182,8 @@
   "views": [
     {
       "name": "real-prices",
-      "title": "Since 1900 aluminum has got 90% cheaper in real terms; gold and platinum nearly three times dearer",
-      "description": "US unit value per metric ton in constant 1998 dollars, log scale, USGS. Each step on the scale is ten times the one below.",
+      "title": "Since the early 1900s aluminum has got 90% cheaper in real terms; gold and platinum-group metals nearly three times dearer",
+      "description": "US unit value per metric ton in constant 1998 dollars, log scale (each step is ten times the one below), USGS. Comparisons use five-year averages: 1900–1904 against the latest five years.",
       "resourceName": "mineral-prices",
       "specType": "vega-lite",
       "spec": {
