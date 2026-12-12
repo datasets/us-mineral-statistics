@@ -183,7 +183,7 @@
     {
       "name": "real-prices",
       "title": "Since the early 1900s aluminum has got 90% cheaper in real terms; gold and platinum-group metals nearly three times dearer",
-      "description": "US unit value per metric ton in constant 1998 dollars, log scale (each step is ten times the one below), USGS. Comparisons use five-year averages: 1900–1904 against the latest five years.",
+      "description": "Real US price of each metal as a multiple of its 1900–1904 average (1998 dollars, USGS), on a ratio scale so a halving and a doubling look the same size. Latest five years against 1900–1904: aluminum ÷9, copper about two-thirds, gold and platinum-group metals nearly 3×.",
       "resourceName": "mineral-prices",
       "specType": "vega-lite",
       "spec": {
@@ -212,76 +212,133 @@
           },
           {
             "filter": "datum.price > 0"
+          },
+          {
+            "calculate": "datum.yr <= 1904 ? datum.price : null",
+            "as": "early"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "mean",
+                "field": "early",
+                "as": "base"
+              }
+            ],
+            "groupby": [
+              "series"
+            ]
+          },
+          {
+            "calculate": "datum.price / datum.base",
+            "as": "ratio"
           }
         ],
-        "mark": {
-          "type": "line",
-          "strokeWidth": 1.8
-        },
-        "encoding": {
-          "x": {
-            "field": "yr",
-            "type": "quantitative",
-            "title": null,
-            "axis": {
-              "format": "d"
-            },
-            "scale": {
-              "domain": [
-                1900,
-                2022
-              ]
-            }
-          },
-          "y": {
-            "field": "price",
-            "type": "quantitative",
-            "scale": {
-              "type": "log"
-            },
-            "title": "Price per metric ton, 1998 dollars (log scale)",
-            "axis": {
-              "format": "$,.0s"
-            }
-          },
-          "color": {
-            "field": "series",
-            "type": "nominal",
-            "title": null,
-            "legend": {
-              "orient": "top"
-            },
-            "scale": {
-              "domain": [
-                "Platinum-group metals",
-                "Gold",
-                "Aluminum",
-                "Copper"
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "strokeDash": [
+                4,
+                4
               ],
-              "range": [
-                "#7c3aed",
-                "#b45309",
-                "#1f4e79",
-                "#0f766e"
-              ]
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "y": {
+                "datum": 1
+              }
             }
           },
-          "tooltip": [
-            {
-              "field": "series",
-              "title": "Commodity"
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8
             },
-            {
-              "field": "yr",
-              "title": "Year"
-            },
-            {
-              "field": "price",
-              "title": "1998 $ per ton",
-              "format": ",.0f"
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "title": null,
+                "axis": {
+                  "format": "d"
+                },
+                "scale": {
+                  "domain": [
+                    1900,
+                    2022
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "ratio",
+                "type": "quantitative",
+                "scale": {
+                  "type": "log",
+                  "domain": [
+                    0.07,
+                    4
+                  ]
+                },
+                "title": "Real price, multiple of the 1900–1904 level (ratio scale)",
+                "axis": {
+                  "values": [
+                    0.1,
+                    0.2,
+                    0.5,
+                    1,
+                    2,
+                    3
+                  ],
+                  "labelExpr": "datum.value==1 ? '1900–04' : datum.value<1 ? '÷'+format(1/datum.value,'d') : format(datum.value,'d')+'×'"
+                }
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "title": null,
+                "legend": {
+                  "orient": "top"
+                },
+                "scale": {
+                  "domain": [
+                    "Platinum-group metals",
+                    "Gold",
+                    "Copper",
+                    "Aluminum"
+                  ],
+                  "range": [
+                    "#7c3aed",
+                    "#b45309",
+                    "#0f766e",
+                    "#1f4e79"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "series",
+                  "title": "Metal"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year"
+                },
+                {
+                  "field": "ratio",
+                  "title": "Multiple of 1900–04",
+                  "format": ".2f"
+                },
+                {
+                  "field": "price",
+                  "title": "1998 $ per ton",
+                  "format": ",.0f"
+                }
+              ]
             }
-          ]
-        }
+          }
+        ]
       }
     }
   ]
