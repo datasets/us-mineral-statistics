@@ -143,7 +143,8 @@ with open(root / "data/mineral-statistics.csv", "w", newline="") as f:
 
 prices = {}
 for c, s, y, m, v, u, fl in long_rows:
-    if m in ("Unit value ($/t)", "Unit value (98$/t)") and v != "":
+    # USGS prints 0 for the price of gemstones in 1922-1928, years with no quantity or value: not a price, so left out here
+    if m in ("Unit value ($/t)", "Unit value (98$/t)") and v not in ("", "0"):
         prices.setdefault((c, s, y), ["", ""])[0 if m == "Unit value ($/t)" else 1] = v
 with open(root / "data/mineral-prices.csv", "w", newline="") as f:
     w = csv.writer(f, lineterminator="\n")

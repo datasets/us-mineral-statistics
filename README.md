@@ -9,8 +9,8 @@ Year by year, how much of each mineral the United States mined or made, imported
 
 ## Data
 
-- `data/mineral-prices.csv`: the USGS unit value per metric ton, in dollars of the day and in constant 1998 dollars, for each commodity and year. Start here for prices.
-- `data/mineral-statistics.csv`: every value in the USGS data tables in long format, one row per commodity, year and measure: production, imports, exports, stocks, consumption, world production, unit values and, for some commodities, extras such as employment or net import reliance. Each row has its unit. Where USGS gives a code instead of a number, `flag` has it (W: withheld to protect company data; E: exporter, in aluminum's net import reliance).
+- `data/mineral-prices.csv`: the USGS unit value per metric ton, in dollars of the day and in constant 1998 dollars, for each commodity and year. Start here for prices. USGS prints a price of 0 for gemstones in 1922–1928, when it had no quantities or values; those seven years are left out of this file.
+- `data/mineral-statistics.csv`: every value in the USGS data tables in long format, one row per commodity, year and measure: production, imports, exports, stocks, consumption, world production, unit values and, for some commodities, extras such as employment or net import reliance. Each row has its unit. Where USGS gives a code instead of a number, `flag` has it (W: withheld to protect company data; E: exporter, in aluminum's net import reliance; (2): less than half a unit, in mercury exports; < 100,000: as printed, in zirconium production).
 - `data/series.csv`: the 105 series across 84 commodities, the years each covers (from 1900, ending between 2017 and 2023), the quantity unit and the USGS workbook it came from.
 
 Most quantities are in metric tons, either gross weight or content of the element (copper content, for example): check `unit`. A few commodities split into several series: clays (ball clay, bentonite, kaolin and others), manufactured abrasives, bauxite and alumina, iron and steel (pig iron, direct reduced iron, steel), mica, nickel, and titanium metal and minerals.
@@ -21,6 +21,7 @@ Most quantities are in metric tons, either gross weight or content of the elemen
 - **Apparent consumption** is production plus imports minus exports, adjusted for changes in stocks.
 - **Build.** `scripts/build.py` reads the table on each sheet from the "Year" header row down to the footnotes, cleans the column headings (spacing and footnote marks) and keeps every value. Titanium minerals have two header rows (for example Imports, then Ilmenite, Slag and Total); those measures are named "Imports - Ilmenite" and so on, and their prices stay in the long table only. Two workbooks repeat a year with different numbers (cadmium 2021, nickel 2019); we cannot tell which row is which year, so both rows are left out. Commodity names follow the USGS index page.
 - **Units are each sheet's stated unit.** USGS's notes, embedded in each workbook as a Word document, record exceptions for some years that the tables do not mark: for example boron world production in 1964–1975 is B2O3 content, cesium imports in 1963–1988 and tellurium imports to 1974 and exports are gross weight, arsenic exports from 2002 are gross metal weight, and strontium world production from 1951 is celestite and may be gross weight. Read the workbook notes (in `archive/xlsx/`) before comparing trade or world quantities across years.
+- USGS's page also has older workbooks for industrial quartz crystal and thallium, which are not included here.
 - The workbooks were updated at different times, so the last year differs by commodity (2017 for cesium, 2023 for wollastonite, mostly 2020–2022).
 
 ## Source and licence

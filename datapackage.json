@@ -1,7 +1,7 @@
 {
   "name": "us-mineral-statistics",
   "title": "US Mineral Commodity Statistics since 1900 (USGS)",
-  "description": "How much of each mineral the United States produced, imported, exported and used each year, and what it cost, for 84 commodities from aluminum to zinc, most from 1900. In real terms aluminum is about 90% cheaper than in the early 1900s and copper a third cheaper, while gold and platinum-group metals cost nearly three times as much. From the US Geological Survey's Historical Statistics for Mineral and Material Commodities (Data Series 140), public domain.",
+  "description": "In real terms aluminum is about 90% cheaper than in the early 1900s and copper a third cheaper, while gold and platinum-group metals cost nearly three times as much. How much of each mineral the United States produced, imported, exported and used each year, and what it cost, for 84 commodities from aluminum to zinc, most from 1900. From the US Geological Survey's Historical Statistics for Mineral and Material Commodities (Data Series 140), public domain.",
   "status": "enriched",
   "version": "2026.12.0",
   "keywords": [
@@ -119,7 +119,7 @@
           {
             "name": "flag",
             "type": "string",
-            "description": "USGS code where there is no number: W withheld to avoid disclosing company proprietary data; E exporter (aluminum net import reliance); otherwise the source text as given."
+            "description": "USGS code where there is no number: W withheld to avoid disclosing company proprietary data; E exporter (aluminum net import reliance); (2) less than half a unit (mercury exports); otherwise the source text as given."
           }
         ],
         "primaryKey": [
