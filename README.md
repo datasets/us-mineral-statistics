@@ -1,4 +1,4 @@
-Year by year, how much of each mineral the United States mined or made, imported, exported, stockpiled and used, and what it cost, for 84 commodities from aluminum to zinc, most of them from 1900. The US Geological Survey compiled these tables from its own surveys and the Bureau of Mines before it. They show a century of falling prices for the metals that industry learned to make cheaply, and rising prices for the rare ones.
+Year by year, how much of each mineral the United States mined or made, imported, exported, stockpiled and used, and what it cost, for 84 commodities from aluminum to zinc, most of them from 1900. The US Geological Survey compiled these tables from its own surveys and the Bureau of Mines before it. Over more than a century, and after inflation, many metals got much cheaper, among them aluminum, nickel and cobalt, while gold and platinum-group metals cost nearly three times as much.
 
 ## What stands out
 
